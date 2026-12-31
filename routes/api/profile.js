@@ -157,7 +157,7 @@ router.delete('/', auth, async (req, res) => {
 
     //Remove profile
 
-    await rofile.findOneAndRemove({ user: req.user.id });
+    await Profile.findOneAndRemove({ user: req.user.id });
     //Remove user
     await User.findOneAndRemove({ _id: req.user.id });
     res.json({ msg: 'User Deleted' });
