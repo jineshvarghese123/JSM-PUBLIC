@@ -40,7 +40,7 @@ export const register =
       dispatch({ type: REGISTER_SUCCESS, payload: res.data });
       dispatch(loadUser());
     } catch (error) {
-      const errors = error.response.data.errors;
+      const errors = ((error.response||{}).data||{}).errors;
       if (errors) {
         errors.forEach((error) => {
           dispatch(setAlert(error.msg, 'danger'));
@@ -62,7 +62,7 @@ export const login = (email, password) => async (dispatch) => {
     dispatch({ type: LOGIN_SUCCESS, payload: res.data });
     dispatch(loadUser());
   } catch (error) {
-    const errors = error.response.data.errors;
+    const errors = ((error.response||{}).data||{}).errors;
     if (errors) {
       errors.forEach((error) => {
         dispatch(setAlert(error.msg, 'danger'));
