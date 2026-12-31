@@ -22,8 +22,8 @@ export const getCurrentProfile = () => async (dispatch) => {
     dispatch({
       type: PROFILE_ERROR,
       payload: {
-        msg: error.response.statusText,
-        status: error.response.status,
+        msg: ((error.response||{}).statusText||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -44,8 +44,8 @@ export const getProfiles = () => async (dispatch) => {
     dispatch({
       type: PROFILE_ERROR,
       payload: {
-        msg: error.response.statusText,
-        status: error.response.status,
+        msg: ((error.response||{}).statusText||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -65,8 +65,8 @@ export const getProfileById = (userId) => async (dispatch) => {
     dispatch({
       type: PROFILE_ERROR,
       payload: {
-        msg: error.response.statusText,
-        status: error.response.status,
+        msg: ((error.response||{}).statusText||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -84,8 +84,8 @@ export const getGithubRepos = (username) => async (dispatch) => {
     dispatch({
       type: PROFILE_ERROR,
       payload: {
-        msg: error.response.statusText,
-        status: error.response.status,
+        msg: ((error.response||{}).statusText||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -109,7 +109,7 @@ export const createProfile =
         history.push('/dashboard');
       }
     } catch (error) {
-      const errors = error.response.data.errors;
+      const errors = ((error.response||{}).data||{}).errors;
       if (errors) {
         errors.forEach((error) => {
           dispatch(setAlert(error.msg, 'danger'));
@@ -118,8 +118,8 @@ export const createProfile =
       dispatch({
         type: PROFILE_ERROR,
         payload: {
-          msg: error.response.statusText,
-          status: error.response.status,
+          msg: ((error.response||{}).statusText||'Server error'),
+          status: ((error.response||{}).status||500),
         },
       });
     }
@@ -137,7 +137,7 @@ export const addExperience = (formData, history) => async (dispatch) => {
     dispatch(setAlert('Experience Added', 'success'));
     history.push('/dashboard');
   } catch (error) {
-    const errors = error.response.data.errors;
+    const errors = ((error.response||{}).data||{}).errors;
     if (errors) {
       errors.forEach((error) => {
         dispatch(setAlert(error.msg, 'danger'));
@@ -146,8 +146,8 @@ export const addExperience = (formData, history) => async (dispatch) => {
     dispatch({
       type: PROFILE_ERROR,
       payload: {
-        msg: error.response.statusText,
-        status: error.response.status,
+        msg: ((error.response||{}).statusText||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -164,7 +164,7 @@ export const addEducation = (formData, history) => async (dispatch) => {
     dispatch(setAlert('Education Added', 'success'));
     history.push('/dashboard');
   } catch (error) {
-    const errors = error.response.data.errors;
+    const errors = ((error.response||{}).data||{}).errors;
     if (errors) {
       errors.forEach((error) => {
         dispatch(setAlert(error.msg, 'danger'));
@@ -173,8 +173,8 @@ export const addEducation = (formData, history) => async (dispatch) => {
     dispatch({
       type: PROFILE_ERROR,
       payload: {
-        msg: error.response.statusText,
-        status: error.response.status,
+        msg: ((error.response||{}).statusText||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -194,8 +194,8 @@ export const deleteExperience = (id) => async (dispatch) => {
     dispatch({
       type: PROFILE_ERROR,
       payload: {
-        msg: error.response.statusText,
-        status: error.response.status,
+        msg: ((error.response||{}).statusText||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -215,8 +215,8 @@ export const deleteEducation = (id) => async (dispatch) => {
     dispatch({
       type: PROFILE_ERROR,
       payload: {
-        msg: error.response.statusText,
-        status: error.response.status,
+        msg: ((error.response||{}).statusText||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -241,8 +241,8 @@ export const deleteAccount = (id) => async (dispatch) => {
       dispatch({
         type: PROFILE_ERROR,
         payload: {
-          msg: error.response.statusText,
-          status: error.response.status,
+          msg: ((error.response||{}).statusText||'Server error'),
+          status: ((error.response||{}).status||500),
         },
       });
     }

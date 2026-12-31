@@ -29,8 +29,8 @@ export const getPosts = () => async (dispatch) => {
     dispatch({
       type: POST_ERROR,
       payload: {
-        msg: error.response.statusText,
-        status: error.response.status,
+        msg: ((error.response||{}).statusText||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -44,8 +44,8 @@ export const addLike = (postId) => async (dispatch) => {
     dispatch({
       type: POST_ERROR,
       payload: {
-        msg: error.response.data.msg,
-        status: error.response.status,
+        msg: (((error.response||{}).data||{}).msg||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -60,8 +60,8 @@ export const removeLike = (postId) => async (dispatch) => {
     dispatch({
       type: POST_ERROR,
       payload: {
-        msg: error.response.data.msg,
-        status: error.response.status,
+        msg: (((error.response||{}).data||{}).msg||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -80,8 +80,8 @@ export const deletePost = (postId) => async (dispatch) => {
     dispatch({
       type: POST_ERROR,
       payload: {
-        msg: error.response.data.msg,
-        status: error.response.status,
+        msg: (((error.response||{}).data||{}).msg||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -105,8 +105,8 @@ export const addPost = (formData) => async (dispatch) => {
     dispatch({
       type: POST_ERROR,
       payload: {
-        msg: error.response.data.msg,
-        status: error.response.status,
+        msg: (((error.response||{}).data||{}).msg||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -121,8 +121,8 @@ export const getPost = (postId) => async (dispatch) => {
     dispatch({
       type: POST_ERROR,
       payload: {
-        msg: error.response.statusText,
-        status: error.response.status,
+        msg: ((error.response||{}).statusText||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -150,8 +150,8 @@ export const addComment = (postId, formData) => async (dispatch) => {
     dispatch({
       type: POST_ERROR,
       payload: {
-        msg: error.response.data.msg,
-        status: error.response.status,
+        msg: (((error.response||{}).data||{}).msg||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
@@ -170,8 +170,8 @@ export const deleteComment = (postId, commentId) => async (dispatch) => {
     dispatch({
       type: POST_ERROR,
       payload: {
-        msg: error.response.data.msg,
-        status: error.response.status,
+        msg: (((error.response||{}).data||{}).msg||'Server error'),
+        status: ((error.response||{}).status||500),
       },
     });
   }
