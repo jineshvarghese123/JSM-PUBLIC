@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import Moment from 'react-moment';
+import Moment from '../../utils/Moment';
 import { Link } from 'react-router-dom';
 import { addLike, removeLike, deletePost } from '../../actions/posts';
 export const PostItem = ({

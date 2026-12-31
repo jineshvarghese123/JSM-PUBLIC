@@ -43,6 +43,7 @@ const App = () => {
           <section className='container'>
             <Alert></Alert>
             <Switch>
+              <Route exact path='/'></Route>
               <Route exact path='/register' component={Register}></Route>
               <Route exact path='/login' component={Login}></Route>
               <Route exact path='/profiles' component={Profiles}></Route>
